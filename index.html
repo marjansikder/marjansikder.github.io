@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Marjan Sikder — CV</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f6f8fc;
+      --card:#ffffff;
+      --accent:#009688;
+      --muted:#7a8a93;
+      --tag-bg:#e6f4f1;
+      --divider:#eef3f5;
+      --shadow:0 6px 18px rgba(9,30,66,0.06);
+      --radius:12px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:var(--bg);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:22px;
+    }
+
+    .container{max-width:1040px;margin:0 auto;}
+    .cv-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;gap:18px}
+
+    /* Header */
+    .cv-header{display:grid;grid-template-columns: 1fr 320px;gap:20px;align-items:end}
+    .name-block h1{margin:0;font-size:42px;letter-spacing:6px;text-transform:uppercase;color:var(--accent);font-weight:800}
+    .name-block .role{margin-top:8px;font-size:18px;color:#555;font-weight:500}
+    .contact-list{border-left:1px solid #e2e6ea;padding-left:16px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+    .contact-item{display:flex;align-items:center;gap:8px;color:#333;line-height:1.2;word-break:break-word}
+    .contact-item .material-icons{font-size:16px;color:var(--muted)}
+    .contact-item a{color:var(--accent);text-decoration:none}
+
+    .sep{border:0;height:1px;background:var(--divider);border-radius:1px;margin:8px 0 0}
+
+    /* Intro */
+    .intro{display:grid;grid-template-columns: 120px 1fr;gap:18px;align-items:start;padding-top:12px;padding-bottom:12px;border-bottom:1px solid var(--divider)}
+    .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid rgba(0,0,0,0.05)}
+    .about{text-align:justify;font-size:14px;color:#444;line-height:1.55}
+
+    .section-title{display:flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;font-size:16px;margin:12px 0 6px}
+    .section-title .material-icons{font-size:18px}
+
+    .edu-like{font-weight:700;color:#222;font-size:13px;margin:6px 0 4px}
+
+    .skill-list{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+    .skill-list li,.tag{background:var(--tag-bg);color:var(--accent);padding:6px 10px;border-radius:18px;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.02)}
+
+    .education{display:flex;flex-direction:column;gap:8px}
+    .education .school{font-weight:700}
+    .education p{margin:0;color:#222;font-size:13px}
+
+    /* Work Experience header row */
+    .entry{display:block;margin:6px 0 10px}
+    .entry__row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+    .entry__title{font-size:16px;font-weight:600;margin:0}
+    .entry__right{display:flex;align-items:baseline;gap:6px;font-size:13px}
+    .entry__org{font-weight:700;color:#0b71a8}
+    .entry__meta{color:var(--muted);font-size:13px}
+    .pipe{opacity:.8}
+
+    .features{margin:0;padding:0;list-style:none}
+    .features li{position:relative;padding-left:28px;margin:7px 0;font-size:14px;color:#334;line-height:1.35}
+    .features li::before{content:"";position:absolute;left:8px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 1px 0 rgba(0,0,0,0.05)}
+
+    .project{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(0,0,0,0.01), rgba(0,0,0,0.00));border-left:1px solid var(--accent);margin:8px 0 12px}
+    .project .proj-title{color:var(--accent);font-weight:800;font-size:15px;margin:0 0 6px}
+    .project .proj-sub{color:#0b71a8;font-weight:700;margin:0 0 8px;font-size:13px}
+    .small-desc{color:#4b5960;margin:6px 0 10px;font-size:13.3px;line-height:1.45}
+    .techline{margin:2px 0 0;font-size:13px;color:#222}
+
+    /* === Two-column row — LEFT: Education, RIGHT: Skills === */
+    .two-col-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+    .two-col-grid .col{display:flex;flex-direction:column}
+    .two-col-grid .col--right{border-left:1px solid var(--divider);padding-left:18px}
+
+    /* Footer (screen) */
+    footer{width:100%;max-width:1040px;margin:20px auto 0;padding:12px 18px;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.05);display:flex;align-items:center;justify-content:space-between;font-size:14px}
+    .footer-links{display:flex;gap:18px;align-items:center}
+    .footer-links a{color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:4px;font-weight:600}
+    .footer-links .material-icons{font-size:18px}
+    .download-btn{background:var(--accent);color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;display:flex;align-items:center;gap:4px}
+
+    /* Responsive */
+    @media (max-width:860px){
+      .cv-header{grid-template-columns:1fr}
+      .contact-list{border-left:none;border-top:1px solid #e2e6ea;padding-left:0;padding-top:12px}
+      .intro{grid-template-columns: 90px 1fr}
+      .avatar{width:90px;height:90px}
+      .name-block h1{font-size:36px;letter-spacing:4px}
+      .two-col-grid{grid-template-columns:1fr}
+      .two-col-grid .col--right{border-left:none;border-top:1px solid var(--divider);padding-left:0;padding-top:12px}
+    }
+    @media (max-width:680px){
+      .entry__row{flex-direction:column;align-items:flex-start;gap:4px}
+    }
+    @media (max-width:560px){
+      .name-block h1{font-size:30px;letter-spacing:3px}
+      .name-block .role{font-size:16px}
+    }
+
+    /* ===== Print / PDF (A4, clean) ===== */
+    @media print{
+      /* Standard A4 page; disable browser headers in print dialog for no URL/timestamp */
+      @page{ size:A4; margin:12mm; }
+
+      html,body{
+        background:#fff!important;
+        -webkit-print-color-adjust:exact!important;
+        print-color-adjust:exact!important;
+      }
+      body{ padding:0!important; }
+      .container{max-width:none;margin:0 auto}
+      .cv-card{ box-shadow:none!important; border-radius:0; }
+
+      /* Compact, consistent typography for paper */
+      body{ font-size:10.5pt; line-height:1.35; }
+      .name-block h1{ font-size:24pt; letter-spacing:3px; }
+      .name-block .role{ font-size:11pt; }
+      .contact-list{ font-size:9.8pt; border-left:0.3mm solid #dfe6ea; padding-left:4mm; }
+      .intro{grid-template-columns: 70px 1fr; border-bottom:0.3mm solid #eef3f5}
+      .avatar{width:70px;height:70px}
+      .section-title{ font-size:11.5pt; margin:6mm 0 2.5mm; }
+      .edu-like{ font-size:10.5pt; }
+
+      .two-col-grid{grid-template-columns:1fr 1fr; column-gap:10mm; }
+      .two-col-grid .col--right{ border-left:0.3mm solid #dfe6ea; padding-left:4mm; }
+
+      .features li{ margin:1.6mm 0; padding-left:6mm; }
+      .features li::before{ left:0; top:2.2mm; width:2.2mm; height:2.2mm; }
+
+      /* Keep sections intact */
+      .entry, .project, .education, .skill-list li, .intro, .two-col-grid{ break-inside:avoid; page-break-inside:avoid; }
+
+      /* No footer on PDF */
+      footer, .download-btn{ display:none!important; }
+
+      /* Prevent browsers from appending link URLs after anchors */
+      a[href]:after{ content:'' !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <section class="cv-card" aria-label="CV">
+
+      <!-- Header -->
+      <header class="cv-header">
+        <div class="name-block">
+          <h1>Marjan Sikder</h1>
+          <div class="role">B.Sc in CSE — Mobile App Developer (aspiring)</div>
+        </div>
+
+        <div class="contact-list">
+          <div class="contact-item"><span class="material-icons">call</span> +8801679628075</div>
+          <div class="contact-item"><span class="material-icons">email</span> <a href="mailto:marjanmohammad96@gmail.com">marjanmohammad96@gmail.com</a></div>
+          <div class="contact-item"><span class="material-icons">public</span> <a href="https://github.com/marjansikder" target="_blank">https://github.com/marjansikder</a></div>
+          <div class="contact-item"><span class="material-icons">place</span> Dhaka, Bangladesh</div>
+        </div>
+      </header>
+
+      <hr class="sep">
+
+      <!-- Intro -->
+      <section class="intro">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/50129741?s=400&u=652ad98f9d721b6b4e9a898cbc97855c963fdcd7&v=4" alt="Marjan Sikder">
+        <p class="about">
+          I am a dedicated learner with over 2+ years of experience in creating innovative and user-friendly mobile applications. My goal is to become a Mobile App Developer. Passionate about continuous learning and leveraging technology to solve real-world problems.
+        </p>
+      </section>
+
+      <!-- ===== Education (left) + Technical Skills (right) ===== -->
+      <section class="two-col-grid" aria-label="Education and Skills">
+        <!-- LEFT: Education -->
+        <div class="col">
+          <div class="section-title"><span class="material-icons">school</span>Education</div>
+          <div class="education">
+            <div>
+              <p class="school">Daffodil International University</p>
+              <p>B.Sc in CSE | 2019 | CGPA: 3.06</p>
+            </div>
+            <hr class="sep">
+            <div>
+              <p class="school">Adamjee Cantonment College</p>
+              <p>HSC | 2013 | GPA: 5.00</p>
+            </div>
+            <hr class="sep">
+            <div>
+              <p class="school">Adamjee Cantonment Public School</p>
+              <p>SSC | 2011 | GPA: 5.00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Technical Skills (with vertical divider) -->
+        <div class="col col--right">
+          <div class="section-title"><span class="material-icons">code</span>Technical Skills</div>
+          <ul class="skill-list">
+            <li>Flutter</li><li>Dart</li><li>Android Studio</li><li>Cross-platform Apps</li>
+            <li>GetX / Riverpod / Provider</li><li>REST API Integration</li>
+            <li>Firebase, Google Maps, Payment Gateway</li><li>Git</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Work Experience -->
+      <section>
+        <div class="section-title"><span class="material-icons">work</span>Work Experience</div>
+
+        <article class="entry">
+          <div class="entry__row">
+            <p class="entry__title">Jr. Software Engineer</p>
+            <p class="entry__right">
+              <span class="entry__org">Square Health Ltd</span>
+              <span class="pipe">|</span>
+              <span class="entry__meta">Mar 2024 – Present</span>
+            </p>
+          </div>
+          <div class="edu-like">Key Responsibilities:</div>
+          <ul class="features">
+            <li>Developed & implemented core features</li>
+            <li>Maintained feedback-driven improvements</li>
+            <li>Developer testing and bug fixes</li>
+          </ul>
+        </article>
+
+        <hr class="sep">
+
+        <article class="entry">
+          <div class="entry__row">
+            <p class="entry__title">Jr. Flutter Developer</p>
+            <p class="entry__right">
+              <span class="entry__org">SquareFeet Platform Ltd</span>
+              <span class="pipe">|</span>
+              <span class="entry__meta">Dec 2021 – Feb 2024</span>
+            </p>
+          </div>
+          <div class="edu-like">Key Responsibilities:</div>
+          <ul class="features">
+            <li>Worked on SquareFeet App (Property Management)</li>
+            <li>Implemented rent & bill payment flows, security & visitor modules</li>
+            <li>Handled community notice and feedback cycles</li>
+          </ul>
+        </article>
+
+        <hr class="sep">
+
+        <article class="entry">
+          <div class="entry__row">
+            <p class="entry__title">Internship (Mobile App - Flutter)</p>
+            <p class="entry__right">
+              <span class="entry__org">Tech2View Limited</span>
+              <span class="pipe">|</span>
+              <span class="entry__meta">Jun 2021 – Dec 2021</span>
+            </p>
+          </div>
+          <div class="edu-like">Key Responsibilities:</div>
+          <ul class="features">
+            <li>Worked on an E-Commerce Mobile Application (Flutter)</li>
+            <li>UI design and REST API integration</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Projects -->
+      <section>
+        <div class="section-title"><span class="material-icons">folder</span>Projects</div>
+
+        <article class="project">
+          <p class="proj-title">SquareFeet</p>
+          <p class="proj-sub">Property management tech <span class="tag" style="padding:4px 8px;border-radius:14px;font-size:12px;">Android App</span></p>
+          <p class="small-desc">Comprehensive property management solution offering seamless rent and bill payments, security features, visitor management, and community interaction tools.</p>
+          <div class="edu-like">Key Features:</div>
+          <ul class="features">
+            <li>Sign in & Authentication</li><li>Booking System</li><li>Payment Gateway Integration</li>
+            <li>Social Interaction Features</li><li>Google Map Integration</li><li>PDF invoice generation</li>
+          </ul>
+          <div class="edu-like">Technologies:</div>
+          <p class="techline">Flutter, GetX, REST API, Payment Gateway, Google Maps</p>
+        </article>
+
+        <article class="project">
+          <p class="proj-title">Jotno for Doctors</p>
+          <p class="proj-sub">Telemedicine app <span class="tag" style="padding:4px 8px;border-radius:14px;font-size:12px;">Android App</span></p>
+          <p class="small-desc">A telemedicine platform connecting doctors and patients for remote consultations, prescriptions, and ongoing follow-ups.</p>
+          <div class="edu-like">Key Features:</div>
+          <ul class="features">
+            <li>Sign in & Patient profiles</li><li>Consultations (video/audio/text)</li><li>Appointments & Scheduling</li>
+            <li>Prescription creation & History</li><li>Follow-up management</li>
+          </ul>
+          <div class="edu-like">Technologies:</div>
+          <p class="techline">Flutter, Riverpod, REST API</p>
+        </article>
+
+        <article class="project">
+          <p class="proj-title">TL-Result Transparency Portal (UNDP)</p>
+          <p class="proj-sub">Govt. plan / budget transparency <span class="tag" style="padding:4px 8px;border-radius:14px;font-size:12px;">Android App</span></p>
+          <p class="small-desc">A transparency portal that presents budget and plan data in an accessible mobile format, using Firebase for data storage and PDF generation for reporting.</p>
+          <div class="edu-like">Key Features:</div>
+          <ul class="features">
+            <li>Firebase Database driven content</li><li>Budget data visualization & listings</li><li>PDF invoice/report generation</li>
+          </ul>
+          <div class="edu-like">Technologies:</div>
+          <p class="techline">Flutter, GetX, Firebase, REST API</p>
+        </article>
+
+        <article class="project">
+          <p class="proj-title">Nuvista Services Ltd.</p>
+          <p class="proj-sub">Agent App for Islami Bank <span class="tag" style="padding:4px 8px;border-radius:14px;font-size:12px;">Android App</span></p>
+          <p class="small-desc">Agent-facing mobile app to manage customer data, monthly collection tasks and transaction records for banking agents.</p>
+          <div class="edu-like">Key Features:</div>
+          <ul class="features">
+            <li>User data entry forms</li><li>View, Delete & Update operations</li><li>Monthly collection management</li>
+          </ul>
+          <div class="edu-like">Technologies:</div>
+          <p class="techline">Flutter, REST API, GetX</p>
+        </article>
+      </section>
+
+    </section>
+  </div>
+
+  <!-- Screen footer (hidden in PDF) -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/marjan-sikder-67a398184/" target="_blank"><span class="material-icons">work</span> LinkedIn</a>
+    </div>
+    <button class="download-btn" onclick="window.print()">
+      <span class="material-icons">download</span> Download PDF
+    </button>
+  </footer>
+
+</body>
+</html>
