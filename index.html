@@ -92,61 +92,416 @@
     .download-btn{background:var(--accent);color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;display:flex;align-items:center;gap:4px}
 
     /* Responsive */
-    @media (max-width:860px){
-      .cv-header{grid-template-columns:1fr}
-      .contact-list{border-left:none;border-top:1px solid #e2e6ea;padding-left:0;padding-top:12px}
-      .intro{grid-template-columns: 90px 1fr}
-      .avatar{width:90px;height:90px}
-      .name-block h1{font-size:36px;letter-spacing:4px}
-      .two-col-grid{grid-template-columns:1fr}
-      .two-col-grid .col--right{border-left:none;border-top:1px solid var(--divider);padding-left:0;padding-top:12px}
-    }
-    @media (max-width:680px){
-      .entry__row{flex-direction:column;align-items:flex-start;gap:4px}
-    }
-    @media (max-width:560px){
-      .name-block h1{font-size:30px;letter-spacing:3px}
-      .name-block .role{font-size:16px}
-    }
+    /* =========================================================
+       PDF / PRINT ONLY
+       Goal: Complete CV in ONE A4 page
+       HTML view remains unchanged
+    ========================================================= */
+    @media print {
 
-    /* ===== Print / PDF (A4, clean) ===== */
-    @media print{
-      /* Standard A4 page; disable browser headers in print dialog for no URL/timestamp */
-      @page{ size:A4; margin:12mm; }
-
-      html,body{
-        background:#fff!important;
-        -webkit-print-color-adjust:exact!important;
-        print-color-adjust:exact!important;
+      /* Standard A4 */
+      @page {
+        size: A4 portrait;
+        margin: 6mm;
       }
-      body{ padding:0!important; }
-      .container{max-width:none;margin:0 auto}
-      .cv-card{ box-shadow:none!important; border-radius:0; }
 
-      /* Compact, consistent typography for paper */
-      body{ font-size:10.5pt; line-height:1.35; }
-      .name-block h1{ font-size:24pt; letter-spacing:3px; }
-      .name-block .role{ font-size:11pt; }
-      .contact-list{ font-size:9.8pt; border-left:0.3mm solid #dfe6ea; padding-left:4mm; }
-      .intro{grid-template-columns: 70px 1fr; border-bottom:0.3mm solid #eef3f5}
-      .avatar{width:70px;height:70px}
-      .section-title{ font-size:11.5pt; margin:6mm 0 2.5mm; }
-      .edu-like{ font-size:10.5pt; }
+      html,
+      body {
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
 
-      .two-col-grid{grid-template-columns:1fr 1fr; column-gap:10mm; }
-      .two-col-grid .col--right{ border-left:0.3mm solid #dfe6ea; padding-left:4mm; }
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
 
-      .features li{ margin:1.6mm 0; padding-left:6mm; }
-      .features li::before{ left:0; top:2.2mm; width:2.2mm; height:2.2mm; }
+      body {
+        font-size: 8.5pt;
+        line-height: 1.25;
+      }
 
-      /* Keep sections intact */
-      .entry, .project, .education, .skill-list li, .intro, .two-col-grid{ break-inside:avoid; page-break-inside:avoid; }
+      .container {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
 
-      /* No footer on PDF */
-      footer, .download-btn{ display:none!important; }
+      .cv-card {
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
 
-      /* Prevent browsers from appending link URLs after anchors */
-      a[href]:after{ content:'' !important; }
+        background: #fff !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+
+        gap: 2.5mm !important;
+      }
+
+      /* =====================================================
+         HEADER
+      ===================================================== */
+
+      .cv-header {
+        grid-template-columns: 1fr 62mm !important;
+        gap: 5mm !important;
+        align-items: center !important;
+      }
+
+      .name-block h1 {
+        font-size: 22pt !important;
+        letter-spacing: 2.5px !important;
+        line-height: 1 !important;
+      }
+
+      .name-block .role {
+        margin-top: 2mm !important;
+        font-size: 9.5pt !important;
+      }
+
+      .contact-list {
+        padding-left: 3mm !important;
+        gap: 1.3mm !important;
+
+        border-left: 0.25mm solid #e2e6ea !important;
+
+        font-size: 7.8pt !important;
+      }
+
+      .contact-item {
+        gap: 1.5mm !important;
+        line-height: 1.15 !important;
+      }
+
+      .contact-item .material-icons {
+        font-size: 10pt !important;
+      }
+
+      /* =====================================================
+         COMMON DIVIDER
+      ===================================================== */
+
+      .sep {
+        margin: 1.5mm 0 0 !important;
+        height: 0.25mm !important;
+      }
+
+      /* =====================================================
+         PHOTO + ABOUT
+      ===================================================== */
+
+      .intro {
+        grid-template-columns: 17mm 1fr !important;
+
+        gap: 4mm !important;
+
+        padding-top: 2mm !important;
+        padding-bottom: 2.5mm !important;
+
+        align-items: center !important;
+      }
+
+      .avatar {
+        width: 17mm !important;
+        height: 17mm !important;
+        border-width: 1px !important;
+      }
+
+      .about {
+        margin: 0 !important;
+
+        font-size: 8pt !important;
+        line-height: 1.3 !important;
+
+        text-align: justify;
+      }
+
+      /* =====================================================
+         SECTION TITLES
+      ===================================================== */
+
+      .section-title {
+        margin: 2.5mm 0 1.5mm !important;
+
+        font-size: 9.5pt !important;
+        line-height: 1.1 !important;
+      }
+
+      .section-title .material-icons {
+        font-size: 11pt !important;
+      }
+
+      /* =====================================================
+         EDUCATION + TECHNICAL SKILLS
+      ===================================================== */
+
+      .two-col-grid {
+        display: grid !important;
+
+        grid-template-columns: 1fr 1fr !important;
+        gap: 5mm !important;
+
+        margin: 0 !important;
+
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .two-col-grid .col--right {
+        border-left: 0.25mm solid #dfe6ea !important;
+
+        padding-left: 5mm !important;
+        padding-top: 0 !important;
+      }
+
+      .education {
+        gap: 1.5mm !important;
+      }
+
+      .education p {
+        font-size: 7.8pt !important;
+        line-height: 1.2 !important;
+      }
+
+      .education .school {
+        font-size: 8pt !important;
+      }
+
+      .education .sep {
+        margin: 1mm 0 !important;
+      }
+
+      /* Skills become compact tags */
+      .skill-list {
+        gap: 1.5mm !important;
+      }
+
+      .skill-list li {
+        padding: 1mm 2mm !important;
+
+        font-size: 7.3pt !important;
+
+        border-radius: 8px !important;
+
+        break-inside: avoid !important;
+      }
+
+      /* =====================================================
+         WORK EXPERIENCE
+      ===================================================== */
+
+      .entry {
+        margin: 1.5mm 0 2mm !important;
+
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .entry__row {
+        gap: 3mm !important;
+        flex-wrap: nowrap !important;
+      }
+
+      .entry__title {
+        font-size: 9pt !important;
+        line-height: 1.2 !important;
+      }
+
+      .entry__right {
+        gap: 1mm !important;
+
+        font-size: 7.8pt !important;
+
+        white-space: nowrap;
+      }
+
+      .entry__org {
+        font-size: 7.8pt !important;
+      }
+
+      .entry__meta {
+        font-size: 7.5pt !important;
+      }
+
+      .edu-like {
+        margin: 1.2mm 0 0.7mm !important;
+
+        font-size: 7.8pt !important;
+        line-height: 1.1 !important;
+      }
+
+      .features li {
+        margin: 0.7mm 0 !important;
+
+        padding-left: 4mm !important;
+
+        font-size: 7.7pt !important;
+        line-height: 1.22 !important;
+      }
+
+      .features li::before {
+        left: 1mm !important;
+        top: 1.6mm !important;
+
+        width: 1.2mm !important;
+        height: 1.2mm !important;
+      }
+
+      /*
+       Smaller separators between work experiences
+      */
+      .entry + .sep,
+      section > .entry ~ .sep {
+        margin: 1.5mm 0 !important;
+      }
+
+      /* =====================================================
+         PROJECTS
+
+         Screen HTML stays exactly the same.
+
+         PDF changes:
+         - 2 columns
+         - Key Features hidden
+         - only project title
+         - type
+         - description
+         - technologies
+      ===================================================== */
+
+      /*
+        Project section is the LAST direct section
+        inside .cv-card in your current HTML.
+      */
+      .cv-card > section:last-of-type {
+        display: grid !important;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+        column-gap: 4mm !important;
+        row-gap: 2mm !important;
+
+        align-items: start !important;
+      }
+
+      /*
+        Projects heading spans both columns
+      */
+      .cv-card > section:last-of-type > .section-title {
+        grid-column: 1 / -1 !important;
+
+        margin-bottom: 0.5mm !important;
+      }
+
+      .project {
+        margin: 0 !important;
+
+        padding: 2mm 2.5mm !important;
+
+        border-left: 0.25mm solid var(--accent) !important;
+        border-radius: 2mm !important;
+
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .project .proj-title {
+        margin: 0 0 0.8mm !important;
+
+        font-size: 8.5pt !important;
+        line-height: 1.15 !important;
+      }
+
+      .project .proj-sub {
+        margin: 0 0 0.8mm !important;
+
+        font-size: 7.3pt !important;
+        line-height: 1.15 !important;
+      }
+
+      /*
+        Android / iOS chip smaller in PDF
+      */
+      .project .tag {
+        padding: 0.6mm 1.5mm !important;
+
+        font-size: 6.8pt !important;
+
+        border-radius: 5px !important;
+      }
+
+      .small-desc {
+        margin: 0 0 1mm !important;
+
+        font-size: 7.2pt !important;
+        line-height: 1.22 !important;
+      }
+
+      /* -----------------------------------------
+         REMOVE PROJECT "Key Features" IN PDF ONLY
+      ----------------------------------------- */
+
+      /*
+        First .edu-like inside every project
+        = "Key Features:"
+      */
+      .project > .edu-like:first-of-type {
+        display: none !important;
+      }
+
+      /*
+        Feature bullets inside projects
+      */
+      .project > .features {
+        display: none !important;
+      }
+
+      /*
+        Technologies heading remains
+      */
+      .project > .edu-like:last-of-type {
+        display: block !important;
+
+        margin: 0.8mm 0 0.4mm !important;
+
+        font-size: 7.2pt !important;
+      }
+
+      .techline {
+        margin: 0 !important;
+
+        font-size: 7pt !important;
+        line-height: 1.15 !important;
+      }
+
+      /* =====================================================
+         PRINT PAGE-BREAK CONTROL
+      ===================================================== */
+
+      .cv-header,
+      .intro,
+      .two-col-grid,
+      .entry,
+      .project {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* =====================================================
+         REMOVE SCREEN-ONLY FOOTER
+      ===================================================== */
+
+      footer,
+      .download-btn {
+        display: none !important;
+      }
+
+      /* Don't append URLs after links */
+      a[href]::after {
+        content: "" !important;
+      }
     }
   </style>
 </head>
@@ -284,7 +639,7 @@
         <div class="edu-like">Key Features:</div>
         <ul class="features">
           <li>Sign in & Authentication</li><li>Booking System</li><li>Payment Gateway Integration</li>
-          <li>Social Interaction Features</li><li>Google Map Integration</li><li>PDF invoice generation</li>
+          <li>Social Interaction Features</li><li>Google Maps Integration</li><li>PDF invoice generation</li>
         </ul>
         <div class="edu-like">Technologies:</div>
         <p class="techline">Flutter, GetX, REST API, Payment Gateway, Google Maps</p>
